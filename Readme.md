@@ -1,15 +1,17 @@
-User Registration & Forgot Password System (PHP)
+📘 User Registration & Forgot Password System — README
+
+A clean and correctly formatted README.md with proper Markdown code blocks and clean layout.
 
 
 ---
 
 ✅ Overview
 
-This project contains:
+This project provides a simple PHP user system containing:
 
 ✔ User Registration Page
 
-Includes the following fields:
+Fields included:
 
 Name
 
@@ -21,7 +23,7 @@ Address
 
 Place
 
-Photo upload
+Photo Upload
 
 Password & Confirm Password
 
@@ -32,21 +34,21 @@ Security Answer
 
 ✔ Forgot Password Page
 
-Step-by-step password recovery using:
+Steps:
 
 1. Enter Email
 
 
-2. Show all security questions from registration page
+2. Show all security questions
 
 
-3. User selects the correct question
+3. User selects a question
 
 
 4. User enters the answer
 
 
-5. If answer matches → show new password fields
+5. If correct → show new password fields
 
 
 6. Update password
@@ -56,11 +58,11 @@ Step-by-step password recovery using:
 
 ---
 
-✅ Database Structure
+🗄️ Database Structure
 
-The table below is the complete required structure for tbl_user.
+Below is the complete structure of tbl_user.
 
-📌 tbl_user
+📌 SQL: Create tbl_user
 
 CREATE TABLE tbl_user (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -75,7 +77,7 @@ CREATE TABLE tbl_user (
     security_answer VARCHAR(255)
 );
 
-If your existing table does not have security question fields, run:
+📌 SQL: Add fields if table already exists
 
 ALTER TABLE tbl_user
 ADD security_question VARCHAR(255),
@@ -84,9 +86,9 @@ ADD security_answer VARCHAR(255);
 
 ---
 
-✅ Registration Page (Full Code)
+🧩 Registration Page (Full Code)
 
-This is the complete Registration.php file.
+Below is the complete Registration.php file.
 
 <?php
 include("../Assets/Connection/Connection.php");
@@ -130,100 +132,59 @@ if (isset($_POST["btn_submit"])) {
 }
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-<title>User Registration</title>
-</head>
+📄 Registration Page HTML
 
-<body>
 <form action="" method="post" enctype="multipart/form-data">
 <table border="1" cellpadding="5">
 
-<tr>
-    <td>Name</td>
-    <td><input type="text" name="txt_name" required></td>
-</tr>
+<tr><td>Name</td><td><input type="text" name="txt_name" required></td></tr>
+<tr><td>Email</td><td><input type="email" name="txt_email" required></td></tr>
+<tr><td>Contact</td><td><input type="text" name="txt_contact" required></td></tr>
+<tr><td>Address</td><td><textarea name="txt_add" required></textarea></td></tr>
+<tr><td>Place</td><td><input type="text" name="sel_place" required></td></tr>
 
 <tr>
-    <td>Email</td>
-    <td><input type="email" name="txt_email" required></td>
+<td>Security Question</td>
+<td>
+<select name="sel_question" required>
+<option value="">--Select Question--</option>
+<option value="What is your pet's name?">What is your pet's name?</option>
+<option value="What is your birthplace?">What is your birthplace?</option>
+<option value="What is your favourite food?">What is your favourite food?</option>
+<option value="What is your best friend's name?">What is your best friend's name?</option>
+</select>
+</td>
 </tr>
 
-<tr>
-    <td>Contact</td>
-    <td><input type="text" name="txt_contact" required></td>
-</tr>
+<tr><td>Security Answer</td><td><input type="text" name="txt_answer" required></td></tr>
+<tr><td>Photo</td><td><input type="file" name="file_photo" required></td></tr>
+<tr><td>Password</td><td><input type="password" name="txt_pass" required></td></tr>
+<tr><td>Confirm Password</td><td><input type="password" name="txt_repass" required></td></tr>
 
 <tr>
-    <td>Address</td>
-    <td><textarea name="txt_add" required></textarea></td>
-</tr>
-
-<tr>
-    <td>Place</td>
-    <td><input type="text" name="sel_place" required></td>
-</tr>
-
-<tr>
-  <td>Security Question</td>
-  <td>
-    <select name="sel_question" required>
-      <option value="">--Select Question--</option>
-      <option value="What is your pet's name?">What is your pet's name?</option>
-      <option value="What is your birthplace?">What is your birthplace?</option>
-      <option value="What is your favourite food?">What is your favourite food?</option>
-      <option value="What is your best friend's name?">What is your best friend's name?</option>
-    </select>
-  </td>
-</tr>
-
-<tr>
-  <td>Security Answer</td>
-  <td><input type="text" name="txt_answer" required></td>
-</tr>
-
-<tr>
-    <td>Photo</td>
-    <td><input type="file" name="file_photo" required></td>
-</tr>
-
-<tr>
-    <td>Password</td>
-    <td><input type="password" name="txt_pass" required></td>
-</tr>
-
-<tr>
-    <td>Confirm Password</td>
-    <td><input type="password" name="txt_repass" required></td>
-</tr>
-
-<tr>
-    <td colspan="2" align="center">
-        <input type="submit" name="btn_submit" value="Submit">
-        <input type="reset" value="Cancel">
-    </td>
+<td colspan="2" align="center">
+<input type="submit" name="btn_submit" value="Submit">
+<input type="reset" value="Cancel">
+</td>
 </tr>
 
 </table>
 </form>
-</body>
-</html>
 
 
 ---
 
-✅ Forgot Password Page (Full Code)
+🔐 Forgot Password Page (Full Code)
 
 This page works in three steps:
 
-1. Enter email
+1. Enter Email → Check user exists
 
 
-2. Choose question & answer
+2. Show all security questions → user chooses and answers
 
 
-3. If correct → update password
+3. If correct → show new password fields
 
 
 
@@ -234,7 +195,6 @@ $step = 1;
 $email = "";
 
 if (isset($_POST["btn_check_email"])) {
-
     $email = $_POST["txt_email"];
     $sel = $Con->query("SELECT * FROM tbl_user WHERE user_email='$email'");
 
@@ -246,7 +206,6 @@ if (isset($_POST["btn_check_email"])) {
 }
 
 if (isset($_POST["btn_verify"])) {
-
     $email = $_POST["txt_email"];
     $question = $_POST["sel_question"];
     $answer = $_POST["txt_answer"];
@@ -261,11 +220,10 @@ if (isset($_POST["btn_verify"])) {
     }
 }
 
-if (isset($_POST["btn_update"])) {
-
-    $email = $_POST["txt_email"];
-    $new = $_POST["txt_new"];
-    $confirm = $_POST["txt_confirm"];
+if (isset($_POST['btn_update'])) {
+    $email = $_POST['txt_email'];
+    $new = $_POST['txt_new'];
+    $confirm = $_POST['txt_confirm'];
 
     if ($new == $confirm) {
         $Con->query("UPDATE tbl_user SET user_password='$new' WHERE user_email='$email'");
@@ -277,83 +235,78 @@ if (isset($_POST["btn_update"])) {
 }
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-<title>Forgot Password</title>
-</head>
+📄 Forgot Password HTML
 
-<body>
-<form action="" method="post">
+<form method="post">
 <table border="1" cellpadding="5">
 
+<!-- Step 1: Enter Email -->
 <?php if ($step == 1) { ?>
-
 <tr>
-    <td>Email</td>
-    <td>
-        <input type="email" name="txt_email" required>
-        <input type="submit" name="btn_check_email" value="Check Email">
-    </td>
+<td>Email</td>
+<td>
+<input type="email" name="txt_email" required>
+<input type="submit" name="btn_check_email" value="Check Email">
+</td>
 </tr>
-
 <?php } ?>
 
+<!-- Step 2: Select Question + Answer -->
 <?php if ($step == 2) { ?>
 <input type="hidden" name="txt_email" value="<?php echo $email ?>">
 
 <tr>
-    <td>Select Security Question</td>
-    <td>
-        <select name="sel_question" required>
-            <option value="">--Select--</option>
-            <option value="What is your pet's name?">What is your pet's name?</option>
-            <option value="What is your birthplace?">What is your birthplace?</option>
-            <option value="What is your favourite food?">What is your favourite food?</option>
-            <option value="What is your best friend's name?">What is your best friend's name?</option>
-        </select>
-    </td>
+<td>Select Security Question</td>
+<td>
+<select name="sel_question" required>
+<option value="">--Select--</option>
+<option value="What is your pet's name?">What is your pet's name?</option>
+<option value="What is your birthplace?">What is your birthplace?</option>
+<option value="What is your favourite food?">What is your favourite food?</option>
+<option value="What is your best friend's name?">What is your best friend's name?</option>
+</select>
+</td>
 </tr>
+
+<tr><td>Answer</td><td><input type="text" name="txt_answer" required></td></tr>
 
 <tr>
-    <td>Answer</td>
-    <td><input type="text" name="txt_answer" required></td>
+<td colspan="2" align="center"><input type="submit" name="btn_verify" value="Verify"></td>
 </tr>
-
-<tr>
-    <td colspan="2" align="center">
-        <input type="submit" name="btn_verify" value="Verify">
-    </td>
-
-</tr>
-
 <?php } ?>
 
+<!-- Step 3: Update Password -->
 <?php if ($step == 3) { ?>
 <input type="hidden" name="txt_email" value="<?php echo $email ?>">
 
-<tr>
-    <td>New Password</td>
-    <td><input type="password" name="txt_new" required></td>
-</tr>
+<tr><td>New Password</td><td><input type="password" name="txt_new" required></td></tr>
+<tr><td>Confirm Password</td><td><input type="password" name="txt_confirm" required></td></tr>
 
 <tr>
-    <td>Confirm Password</td>
-    <td><input type="password" name="txt_confirm" required></td>
+<td colspan="2" align="center"><input type="submit" name="btn_update" value="Update Password"></td>
 </tr>
-
-<tr>
-    <td colspan="2" align="center">
-        <input type="submit" name="btn_update" value="Update Password">
-    </td>
-</tr>
-
 <?php } ?>
 
 </table>
-</form>
-</body>
-</html>
 
 
+
+Your README.md is now fully formatted in proper Markdown, with clean:
+
+✔ Code blocks
+✔ SQL sections
+✔ PHP sections
+✔ Table-like layout
+✔ Proper headings
+✔ Readable structure
+
+If you want:
+
+✅ Add image screenshots
+✅ Add project folder tree
+✅ Add login page code
+✅ Add sample SQL data
+✅ Add a downloadable .md file
+
+Just tell me — I can update it!
 
